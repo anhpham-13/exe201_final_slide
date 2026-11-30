@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeMind · EXE201 Final Report</title>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/final.css">
+</head>
+<body>
+<div id="demo-bar"><div id="demo-progress"></div></div>
+<div class="slides-wrapper" id="slidesWrapper">
+
+<!-- 01 OPENING -->
+<section class="slide slide-opening active">
+  <div class="slide-inner hero-slide-container">
+    <div class="hero-grid-ultra">
+      <div class="hero-content-ultra">
+        <div class="hero-pill-shimmer"><span>FINAL REPORT</span><span>·</span><span>EXE201</span></div>
+        <h1 class="hero-title-giant">HomeMind</h1>
+        <div class="hero-subtitle-ultra">AI home inventory assistant <span class="text-gradient-shimmer">driven by Vietnamese voice</span></div>
+        <p class="hero-lead-ultra">Say one sentence. Your pantry remembers.</p>
+        <div class="live-voice-sim-box">
+          <div class="sim-mic-btn">🎤</div>
+          <div class="sim-content">
+            <div class="sim-label"><span>VIETNAMESE VOICE INPUT</span></div>
+            <div class="sim-speech-text">“Hai hộp sữa tươi, hạn 15/11”</div>
+          </div>
+          <div class="sim-badge-time">AI → draft</div>
+        </div>
+        <div class="hero-actions-row"><div class="meta-group-badge">FPT University · EXE201 · Lecturer: Trần Duy Khiêm · Mentors: Nguyễn Quốc Tuấn, Đặng Ngọc Minh Đức</div></div>
+      </div>
+      <div class="hero-dual-mockup-container">
+        <div class="phone-card-back">
+          <div class="mockup-header-bar"><div class="mockup-dots"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div><div class="mockup-title-badge">🎤 Voice Input</div></div>
+          <img src="assets/images/demo_voice_listening.png" class="mockup-img-fit" alt="Voice input screen">
+        </div>
+        <div class="phone-card-front">
+          <div class="mockup-header-bar"><div class="mockup-dots"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span></div><div class="mockup-title-badge">✨ AI Confirmation</div></div>
+          <img src="assets/images/demo_ai_confirmation.png" class="mockup-img-fit" alt="AI confirmation screen">
+        </div>
+        <div class="holo-floating-badge holo-pos-top-left">
+          <div class="holo-icon-circle">⚡</div>
+          <div><div class="holo-title">Now live</div><div class="holo-sub">App Store · Google Play</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 AGENDA -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🗂️ AGENDA</span>
+    <h2>Five parts, <span class="text-gradient">following the EXE201 guideline</span></h2>
+    <div class="agenda">
+      <div><strong>01</strong><b>MVP</b><span>Product · tech<br>Deliverables<br>Market-ready proof</span></div>
+      <div><strong>02</strong><b>Acquisition plan</b><span>Target customers<br>Channels &amp; tactics<br>Weekly metrics · funnel</span></div>
+      <div><strong>03</strong><b>Results</b><span>User analytics<br>Revenue &amp; costs<br>Financial analysis<br>Reviews · paying proof</span></div>
+      <div><strong>04</strong><b>Conclusion</b><span>Lessons<br>Limitations<br>Improvements</span></div>
+      <div><strong>05</strong><b>Contribution</b><span>Members' contribution<br>Meetings with lecturer &amp; mentors</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PART 1 · PRODUCT -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">💡 PART 1 · MVP · PRODUCT</span>
+    <h2>One sentence, <span class="text-gradient">a pantry that remembers</span></h2>
+    <p class="lead">Families forget expiry dates and buy duplicates because manual logging is too slow: 45/111 surveyed need ultra-fast data entry.</p>
+    <div class="grid-2 product-solution-grid">
+      <div class="card card-highlight"><span class="card-icon">🎤</span><div class="card-title">AI Voice</div>
+        <div class="card-desc">Speak natural Vietnamese → AI extracts name, quantity, expiry and category; user confirms.</div></div>
+      <div class="card card-highlight"><span class="card-icon">⏰</span><div class="card-title">Smart Expiration Alert</div>
+        <div class="card-desc">Fresh food flagged 3 days ahead, dry goods 30 days ahead, pushed at 8:00 AM.</div></div>
+      <div class="card card-highlight"><span class="card-icon">🛒</span><div class="card-title">Shopping List Automation</div>
+        <div class="card-desc">Mark an item “Out” → it joins the list; one-tap reorder on Shopee / TikTok Shop.</div></div>
+      <div class="card card-highlight"><span class="card-icon">👨‍👩‍👧</span><div class="card-title">Family Sharing · Freemium</div>
+        <div class="card-desc">Shared household workspace; Free up to 30 items, Premium 29,000 VND / month.</div></div>
+    </div>
+    <div class="product-bottom"><span><b>Human-in-the-loop</b> confirm before saving</span><span><b>Offline mode</b> with background sync</span><span><b>Privacy-first</b> no raw audio in analytics</span></div>
+  </div>
+</section>
+
+<!-- 04 PART 1 · TECH -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🧱 PART 1 · MVP · TECH STACK</span>
+    <h2>Lean enough to build, <span class="text-gradient">solid enough to scale</span></h2>
+    <div class="infra-template-grid" style="margin-top:20px">
+      <div class="infra-architecture card">
+        <div class="mini-label">ARCHITECTURE</div>
+        <div class="arch-row">
+          <div><small>MOBILE APP</small><b>Flutter</b><span>one codebase · iOS + Android</span></div><i>→</i>
+          <div class="arch-accent"><small>BACKEND</small><b>NestJS</b><span>REST API · auth · payment webhooks</span></div>
+        </div>
+        <div class="arch-row">
+          <div><small>DATABASE</small><b>PostgreSQL</b><span>Prisma ORM · workspace permissions</span></div><i>→</i>
+          <div><small>AI</small><b>STT + Gemini</b><span>Vietnamese speech · Flash-Lite parsing</span></div>
+        </div>
+        <div class="arch-row">
+          <div><small>PAYMENTS</small><b>RevenueCat</b><span>Google Play Billing · StoreKit</span></div><i>→</i>
+          <div><small>WEB</small><b>Vercel</b><span>landing page · web fallback</span></div>
+        </div>
+      </div>
+      <div class="stack-card card">
+        <div class="mini-label">OPERATIONS</div>
+        <div class="stack-line"><span>Push</span><b>Firebase Cloud Messaging</b><small>daily expiry alerts</small></div>
+        <div class="stack-line"><span>Analytics</span><b>Firebase · PostHog</b><small>funnel and weekly KPIs</small></div>
+        <div class="stack-line"><span>Stability</span><b>Crashlytics · Sentry</b><small>crash-free tracking</small></div>
+        <div class="stack-line"><span>Admin</span><b>Admin dashboard</b><small>users, products, metrics, notifications</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PART 1 · DELIVERABLES -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">📦 PART 1 · MVP · THINGS SUBMITTED</span>
+    <h2>Demo, download link, <span class="text-gradient">admin database access</span></h2>
+    <div class="row" style="margin-top:24px">
+      <div class="colx" style="flex:1.3">
+        <div class="card" style="display:flex;gap:26px;align-items:center">
+          <div style="flex:1"><div class="mini-label">01 · VIDEO DEMO &amp; SCREENSHOTS</div><h3>90-second recording of the real app</h3><p>Screens: Home, Mic, AI confirmation, Inventory, Shopping List, Paywall, Dashboard.</p><p class="lnk"><a href="https://drive.google.com/file/d/1NWs1GHc5-ebrURHuXvZBKM224z37r6qa/view?usp=sharing" target="_blank">▶ Watch the demo video</a></p></div>
+          <img src="assets/images/demo_voice_listening.png" class="shot" style="width:150px;height:220px" alt="Voice screen">
+          <img src="assets/images/demo_ai_confirmation.png" class="shot" style="width:150px;height:220px" alt="Confirmation screen">
+        </div>
+        <div class="card"><div class="mini-label">02 · LINK TO DOWNLOAD</div><h3>App Store · Google Play</h3><p>Public release on both stores; TestFlight / internal testing build available for the lecturer.</p><p class="lnk"><a href="https://apps.apple.com/us/app/homemind/id6821934836" target="_blank">apps.apple.com/…/homemind</a><a href="https://play.google.com/store/apps/details?id=vn.homemind.app" target="_blank">play.google.com/…/vn.homemind.app</a></p></div>
+        <div class="card soft"><div class="mini-label">03 · ADMIN ACCOUNT TO DATABASE</div><h3>Read-only NocoDB on production PostgreSQL</h3><p>Credentials sent to the lecturer via a private channel, not written in the report.</p><p class="lnk"><a href="https://db-review.homemind.vn/" target="_blank">db-review.homemind.vn</a></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Privacy Policy: homemind.vn/privacy-policy</div>
+</section>
+
+<!-- 06 PART 1 · MARKET-READY -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow eyebrow-accent">✅ PART 1 · REQUIREMENT: RUNS WELL &amp; MARKET-READY</span>
+    <h2>Every readiness criterion <span class="text-gradient-accent">is met</span></h2>
+    <div class="kpi-grid">
+      <div class="kpi-card"><strong>84.0%</strong><span>AI Voice accuracy</span><small>612 real voice entries</small><div class="vs">TARGET &gt; 80%</div></div>
+      <div class="kpi-card"><strong>7.2s</strong><span>Voice-to-save</span><small>From speaking to item saved</small><div class="vs">TARGET &lt; 10 s</div></div>
+      <div class="kpi-card"><strong>1.4s</strong><span>AI processing</span><small>Down from 3.1 s · p95 2.6 s</small><div class="vs">TARGET &lt; 1.5 s</div></div>
+      <div class="kpi-card"><strong>99.3%</strong><span>Crash-free</span><small>Crashlytics, week 10</small><div class="vs">TARGET ≥ 99%</div></div>
+    </div>
+    <div class="go-no-go">
+      <div class="go-on"><b>✓ RELEASED</b>Live on App Store and Google Play; Premium purchasable through both stores</div>
+      <div class="go-on"><b>✓ COMPLIANT</b>Privacy Policy, support email, full store metadata; no raw audio in analytics</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PART 2 · TARGET CUSTOMERS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🧭 PART 2 · CAP · TARGET CUSTOMERS</span>
+    <h2>Start with <span class="text-gradient">whoever runs the kitchen</span></h2>
+    <div class="row" style="margin-top:20px">
+      <div class="colx" style="flex:1.1">
+        <div class="card ink" style="padding:40px">
+          <div class="mini-label" style="color:#8fd1b0">PRIMARY SEGMENT</div>
+          <h3 style="font-size:40px;line-height:1.2">Women aged 31–40 managing the household</h3>
+          <p style="font-size:24px;margin-top:10px">Do the family shopping; live on Facebook and Zalo.</p>
+          <div style="display:flex;gap:50px;margin-top:30px">
+            <div><div class="big">43<small>/111</small></div><p>aged 31–40</p></div>
+            <div><div class="big">27</div><p>in homemaker groups</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="colx">
+        <div class="mini-label">SECONDARY SEGMENTS</div>
+        <div class="card"><h3>Office workers living alone</h3><p>Aged 25–40, renting, often buy duplicates</p></div>
+        <div class="card"><h3>Students in rented rooms</h3><p>Aged 18–25, on TikTok, price-sensitive</p></div>
+        <div class="card soft"><h3>Grocery owners (B2B, later)</h3><p>Stock and near-expiry tracking via Micro-POS</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Source: survey of 111 respondents</div>
+</section>
+
+<!-- 08 PART 2 · CHANNELS & TACTICS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">📣 PART 2 · CAP · CHANNELS &amp; TACTICS</span>
+    <h2>Five channels used, <span class="text-gradient-accent">CAC varies 47×</span></h2>
+    <table class="data" style="font-size:20px;margin-top:10px">
+      <tr><th>Channel</th><th style="text-align:left">Tactics carried out</th><th style="text-align:left">Evidence</th><th>Spend</th><th>Paying</th><th>CAC</th></tr>
+      <tr><td><b>Facebook</b></td><td class="l">Homemaker groups, page posts, launch, 30-day Premium offer, ads</td><td class="l">Posts · Ads Manager</td><td>4.5M</td><td>5</td><td>900K</td></tr>
+      <tr><td><b>Threads</b></td><td class="l">Viral content, how-to videos, answering questions</td><td class="l">Thread-HomeMind</td><td>3.5M</td><td>1</td><td class="neg">3.5M</td></tr>
+      <tr><td><b>Referral</b></td><td class="l">+7 days Premium per sign-up; invite 3 friends → 1 month free; loyalty</td><td class="l">Code tracking dashboard</td><td>1.2M</td><td><b>9</b></td><td><b>133K</b></td></tr>
+      <tr><td><b>Zalo</b></td><td class="l">Direct invites, tester group, customer care</td><td class="l">Support group</td><td>0.3M</td><td>4</td><td><b>75K</b></td></tr>
+      <tr><td><b>Store / ASO</b></td><td class="l">Title, description, keywords, screenshots</td><td class="l">Store analytics</td><td>0.5M</td><td>1</td><td>500K</td></tr>
+      <tr class="tot"><td>Total</td><td class="l"></td><td class="l"></td><td>10.0M</td><td>20</td><td>500K</td></tr>
+    </table>
+    <div class="dark-note" style="margin-top:20px"><b>Decision</b>Every link tagged by UTM / Smart Link → shift budget to Referral and Zalo; Facebook for awareness; scale Threads back to organic.</div>
+  </div>
+</section>
+
+<!-- 09 PART 2 · WEEKLY METRICS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">📅 PART 2 · CAP · WEEKLY METRICS</span>
+    <h2>Ten weeks, <span class="text-gradient">tracked every Monday</span></h2>
+    <table class="data">
+      <tr><th>Week</th><th>Awareness</th><th>Clicks</th><th>Downloads</th><th>Registrations</th><th>Free trial</th><th>Paid</th><th style="text-align:left">Main channels</th></tr>
+      <tr><td>W1</td><td>1,350</td><td>38</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="l">Facebook groups (survey)</td></tr>
+      <tr><td>W2</td><td>1,180</td><td>31</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="l">Facebook groups, Zalo</td></tr>
+      <tr><td>W3</td><td>2,240</td><td>74</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="l">Landing page, Facebook</td></tr>
+      <tr><td>W4</td><td>1,860</td><td>52</td><td>10</td><td>8</td><td>7</td><td>0</td><td class="l">Zalo tester group</td></tr>
+      <tr><td>W5</td><td>3,120</td><td>98</td><td>16</td><td>8</td><td>6</td><td>0</td><td class="l">Facebook groups, Referral</td></tr>
+      <tr><td>W6</td><td>2,780</td><td>86</td><td>17</td><td>7</td><td>6</td><td>0</td><td class="l">Threads, Facebook</td></tr>
+      <tr><td>W7</td><td>1,960</td><td>61</td><td>16</td><td>7</td><td>5</td><td>4</td><td class="l">Referral, Facebook</td></tr>
+      <tr><td>W8</td><td>1,640</td><td>49</td><td>14</td><td>6</td><td>5</td><td>6</td><td class="l">Referral, TikTok</td></tr>
+      <tr><td>W9</td><td>1,480</td><td>42</td><td>14</td><td>6</td><td>4</td><td>6</td><td class="l">Referral, Zalo</td></tr>
+      <tr><td>W10</td><td>1,030</td><td>31</td><td>11</td><td>4</td><td>3</td><td>4</td><td class="l">Referral, Store</td></tr>
+      <tr class="tot"><td>Total</td><td>18,640</td><td>562</td><td>98</td><td>46</td><td>36</td><td>20</td><td class="l"></td></tr>
+    </table>
+  </div>
+  <div class="src">Source: Weekly Report sheet, Ads Manager, PostgreSQL · Free trial = logged at least one item</div>
+</section>
+
+<!-- 10 PART 2 · FUNNEL & PRAGMATISM -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🔻 PART 2 · CAP · OVERALL FUNNEL</span>
+    <h2>The bottleneck is <span class="text-gradient-accent">the install step</span>, not the product</h2>
+    <div class="row" style="margin-top:24px">
+      <div class="colx" style="flex:1.4;gap:0">
+        <div class="fstep"><div class="fbar" style="width:100%">Awareness</div><div class="n">18,640</div><div class="r"></div></div>
+        <div class="fstep"><div class="fbar" style="width:84%">Clicks</div><div class="n">562</div><div class="r">3.0%</div></div>
+        <div class="fstep hot"><div class="fbar" style="width:68%">Downloads</div><div class="n">98</div><div class="r">17.4% ⚠</div></div>
+        <div class="fstep"><div class="fbar" style="width:54%">Registrations</div><div class="n">46</div><div class="r">46.9%</div></div>
+        <div class="fstep"><div class="fbar" style="width:42%">Free trial</div><div class="n">36</div><div class="r">78.3%</div></div>
+        <div class="fstep"><div class="fbar" style="width:32%;background:var(--ink)">Paid</div><div class="n">20</div><div class="r">43.5%*</div></div>
+        <p class="cap">* Pilot cohort · financial model uses a conservative 3–5% · Referral share of new users: 37% (17/46)</p>
+      </div>
+      <div class="colx">
+        <div class="card warm"><h3>Downloads: 17.4% vs 25% target</h3><p>Users drop off on the store page → fix ASO and landing page.</p></div>
+        <div class="card"><h3>Pragmatic plan for 2027</h3><p>Marketing 6M → 21M → 28M → 42M VND by quarter (97M total). Test small, measure by UTM, cut weak channels.</p></div>
+        <div class="card soft"><h3>Planned CAC falls with referral</h3><p>66,804 → 37,942 → 24,354 VND per paying user (2027–2029).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PART 3 · USER ANALYTICS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">📈 PART 3 · RESULTS · USER ANALYTICS</span>
+    <h2>Users grow steadily, <span class="text-gradient">the AI improves every week</span></h2>
+    <div class="row" style="margin-top:16px">
+      <div class="colx" style="flex:1.35">
+        <table class="data">
+          <tr><th>Week</th><th>Total users</th><th>WAU</th><th>Activated</th><th>Voice entries</th><th>AI accuracy</th><th>Paying</th></tr>
+          <tr class="muted"><td>W1–3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td><td>0</td></tr>
+          <tr><td>W4</td><td>8</td><td>7</td><td>7</td><td>38</td><td>76.3%</td><td>0</td></tr>
+          <tr><td>W5</td><td>16</td><td>12</td><td>13</td><td>64</td><td>79.7%</td><td>0</td></tr>
+          <tr><td>W6</td><td>23</td><td>15</td><td>19</td><td>79</td><td>81.0%</td><td>0</td></tr>
+          <tr><td>W7</td><td>30</td><td>19</td><td>24</td><td>92</td><td>83.7%</td><td>4</td></tr>
+          <tr><td>W8</td><td>36</td><td>23</td><td>29</td><td>108</td><td>85.2%</td><td>10</td></tr>
+          <tr><td>W9</td><td>42</td><td>26</td><td>33</td><td>117</td><td>86.3%</td><td>16</td></tr>
+          <tr><td>W10</td><td>46</td><td>27</td><td>36</td><td>114</td><td>87.7%</td><td>20</td></tr>
+          <tr class="tot"><td>Total</td><td>46</td><td>27</td><td>36</td><td>612</td><td>84.0%</td><td>20</td></tr>
+        </table>
+      </div>
+      <div class="colx">
+        <div class="card"><div class="mini-label">RETENTION</div>
+          <div style="display:flex;gap:26px">
+            <div><div class="big" style="font-size:54px">66.7%</div><p class="cap">D1</p></div>
+            <div><div class="big" style="font-size:54px">44.4%</div><p class="cap">D7</p></div>
+            <div><div class="big" style="font-size:54px">38.9%</div><p class="cap">Week 2 · KPI 20%</p></div>
+          </div>
+        </div>
+        <div class="card soft"><h3>Most-used feature</h3><p>AI Voice entry (612 uses), then Shopping List.</p></div>
+        <div class="dark-note"><b>Data loop</b>Every correction becomes training signal: 76% → 88% accuracy.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Active user = at least one action in the last 7 days · Source: Firebase / PostHog, PostgreSQL</div>
+</section>
+
+<!-- 12 PART 3 · REVENUE & COSTS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">💰 PART 3 · RESULTS · REVENUE &amp; COSTS</span>
+    <h2><span class="text-gradient">703,052 VND</span> revenue against 49.6M VND costs</h2>
+    <table class="data" style="font-size:20px">
+      <tr><th>Week</th><th>Revenue</th><th>Stipend</th><th>Marketing</th><th>Infrastructure</th><th>AI, STT, store fees</th><th>Total cost</th><th>Profit / loss</th></tr>
+      <tr><td>W1</td><td>0</td><td>2,500</td><td>300</td><td>1,200</td><td>250</td><td>4,250</td><td class="neg">−4,250</td></tr>
+      <tr><td>W2</td><td>0</td><td>2,500</td><td>200</td><td>450</td><td>250</td><td>3,400</td><td class="neg">−3,400</td></tr>
+      <tr><td>W3</td><td>0</td><td>2,500</td><td>800</td><td>450</td><td>3,390</td><td>7,140</td><td class="neg">−7,140</td></tr>
+      <tr><td>W4</td><td>0</td><td>2,500</td><td>600</td><td>2,950</td><td>258</td><td>6,308</td><td class="neg">−6,308</td></tr>
+      <tr><td>W5</td><td>0</td><td>2,500</td><td>2,200</td><td>450</td><td>263</td><td>5,413</td><td class="neg">−5,413</td></tr>
+      <tr><td>W6</td><td>0</td><td>2,500</td><td>2,000</td><td>450</td><td>266</td><td>5,216</td><td class="neg">−5,216</td></tr>
+      <tr><td>W7</td><td>116</td><td>2,500</td><td>1,500</td><td>450</td><td>286</td><td>4,736</td><td class="neg">−4,620</td></tr>
+      <tr><td>W8</td><td>176</td><td>2,500</td><td>1,000</td><td>1,450</td><td>298</td><td>5,248</td><td class="neg">−5,072</td></tr>
+      <tr><td>W9</td><td>294</td><td>2,500</td><td>800</td><td>450</td><td>318</td><td>4,068</td><td class="neg">−3,774</td></tr>
+      <tr><td>W10</td><td>118</td><td>2,500</td><td>600</td><td>450</td><td>290</td><td>3,840</td><td class="neg">−3,723</td></tr>
+      <tr class="tot"><td>Total</td><td>703</td><td>25,000</td><td>10,000</td><td>8,750</td><td>5,868</td><td>49,618</td><td class="neg">−48,915</td></tr>
+    </table>
+    <div class="unit">Unit: thousand VND · W3 includes Apple (2.49M) and Google Play (0.65M) developer fees · W4 includes iOS build device rental</div>
+  </div>
+  <div class="src">Funded by the team's 56M VND → 7.1M VND left after the pilot</div>
+</section>
+
+<!-- 13 PART 3 · FINANCIAL ANALYSIS: UNIT ECONOMICS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">📐 PART 3 · FINANCIAL ANALYSIS · UNIT ECONOMICS</span>
+    <h2>Plan vs reality: <span class="text-gradient">still profitable per customer</span></h2>
+    <div class="row" style="margin-top:24px">
+      <div class="colx" style="flex:1.35">
+        <table class="cmp">
+          <tr><th>Metric</th><th>Plan · Year 1</th><th>Pilot actual</th></tr>
+          <tr><td>CAC per paying user</td><td class="n">66,804</td><td class="n warn">500,000</td></tr>
+          <tr><td>ARPU / month</td><td class="n">92,912</td><td class="n warn">35,153</td></tr>
+          <tr><td>LTV (VND)</td><td class="n">749,126</td><td class="n warn">~277,800</td></tr>
+          <tr><td>LTV / CAC (CAC 66,804)</td><td class="n">11.2×</td><td class="n good">4.2×</td></tr>
+        </table>
+        <p class="cap">ARPU is low because 19 of 20 chose Premium at 29K · LTV = (ARPU − AI cost − store 15% − payment 2.5%) ÷ churn 9%</p>
+      </div>
+      <div class="colx">
+        <div class="card ink" style="padding:34px">
+          <h3 style="font-size:32px">Break-even</h3>
+          <p style="margin:8px 0 22px">At actual ARPU: about <b style="color:#fff">437 paying users</b> (fixed cost 14.8M VND / month)</p>
+          <div class="progress"><div style="width:4.6%"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:20px;color:#c9d6cf"><span>Today: 20 (4.6%)</span><span>437</span></div>
+        </div>
+        <div class="card soft"><h3>Two levers</h3><p><b>Push Family and Micro-POS</b> to lift ARPU; <b>keep CAC under ~92K</b> to hold LTV/CAC above 3×.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 PART 3 · FINANCIAL ANALYSIS: PROJECTION -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🔭 PART 3 · FINANCIAL ANALYSIS · 3-YEAR MODEL</span>
+    <h2>Cash-positive from <span class="text-gradient">Q3/2027</span>, 6.72B VND revenue by 2029</h2>
+    <div class="row" style="margin-top:24px">
+      <div class="colx" style="flex:1.1">
+        <div class="proj">
+          <div><b>0.40B</b><span style="height:5.1%"></span></div>
+          <div><b>2.71B</b><span style="height:34.3%"></span></div>
+          <div><b>6.72B</b><span style="height:85%"></span></div>
+        </div>
+        <div class="projx"><div>2027 · GM 80%</div><div>2028 · GM 86%</div><div>2029 · GM 87%</div></div>
+        <p class="cap">Revenue (VND). Cash bottoms at −49.5M end of Q2/2027 → need 42.4M new funding (50M ≈ 4.5% at Berkus 1.05B pre-money)</p>
+      </div>
+      <div class="colx">
+        <div class="card" style="display:flex;gap:34px;align-items:center">
+          <div class="donut" style="background:conic-gradient(var(--green) 0 23.6%, #4f9078 23.6% 40.9%, #8fd1b0 40.9% 42.7%, var(--accent) 42.7% 66.6%, #f3a47f 66.6% 100%)"><div><span><b>57%</b>new streams</span></div></div>
+          <div class="lg">
+            <div><i style="background:var(--green)"></i>Subscription 23.6%</div>
+            <div><i style="background:#4f9078"></i>Micro-POS 17.3%</div>
+            <div><i style="background:#8fd1b0"></i>Affiliate 1.8%</div>
+            <div><i style="background:var(--accent)"></i>O2O marketplace 23.9%</div>
+            <div><i style="background:#f3a47f"></i>Ads &amp; credits 33.5%</div>
+          </div>
+        </div>
+        <div class="dark-note"><b>2029 mix</b>O2O and ads are new streams from Q2/2027; a base case on subscription + affiliate is tracked alongside.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Source: SmartHomeInventoryFinanceReport_10M_Baseline.xlsx</div>
+</section>
+
+<!-- 15 PART 3 · CUSTOMER REVIEWS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">💬 PART 3 · RESULTS · CUSTOMER REVIEWS</span>
+    <h2>What customers told us, <span class="text-gradient">and what we changed</span></h2>
+    <div class="row" style="margin-top:20px">
+      <div class="colx">
+        <div class="mini-label">BEFORE BUILDING · SURVEY OF 111</div>
+        <table class="data" style="font-size:20px">
+          <tr><th>Finding</th><th style="text-align:left">Action</th></tr>
+          <tr><td>Need ultra-fast entry (45/111)</td><td class="l">AI Voice as the core flow</td></tr>
+          <tr><td>Core value is saving money</td><td class="l">Savings dashboard</td></tr>
+          <tr><td>Aged 31–40 &amp; homemakers lead</td><td class="l">Prioritise homemaker groups</td></tr>
+          <tr><td>Friends' referral most common (63/111)</td><td class="l">Referral &amp; loyalty program</td></tr>
+        </table>
+      </div>
+      <div class="colx">
+        <div class="mini-label">DURING PILOT · FORM AFTER 3 DAYS + 10-MIN ZALO INTERVIEWS</div>
+        <div class="card ink" style="display:flex;align-items:center;gap:24px;padding:22px 28px"><div class="big" style="font-size:60px">3.7<small>/5</small></div><p style="font-size:22px">average satisfaction across 10 interviewed pilot users</p></div>
+        <div class="card soft"><h3>Liked</h3><p>Sharing one inventory across the family · clean layout · everything in one place</p></div>
+        <div class="card warm"><h3>Asked for</h3><p>Simpler onboarding · easier-to-find features · per-member notifications · weekly stats · clearer plan value</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src">Evidence: screenshots of form responses, messages and store reviews attached in the report</div>
+</section>
+
+<!-- 16 PART 3 · PROOF OF PAYING CUSTOMERS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow eyebrow-accent">🧾 PART 3 · REQUIREMENT: PROOF OF PAYING CUSTOMERS</span>
+    <h2><span class="text-gradient-accent">20 paying individuals</span>, 20 real store transactions</h2>
+    <div class="check" style="margin-top:10px">
+      <div class="h">CONDITION</div><div class="h">REQUIREMENT</div><div class="h">HOMEMIND</div><div class="h"></div>
+      <div><b>Customers are individuals</b></div><div>At least 20 paying customers</div><div><b>20</b>: 19 Premium + 1 Micro-POS</div><div class="ok">✓</div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="card" style="flex:1"><div class="mini-label">APPLE APP STORE</div><div class="big">642K</div><p class="cap">17 Premium (493,000) + 1 Micro-POS (149,000)</p></div>
+      <div class="card" style="flex:1"><div class="mini-label">GOOGLE PLAY</div><div class="big">61K</div><p class="cap">2 Premium (61,052)</p></div>
+      <div class="card soft" style="flex:1.3"><div class="mini-label">COUNTING RULES</div><p>Production store transactions · refunds 0 · first payment in week 7</p></div>
+    </div>
+  </div>
+  <div class="src">Evidence: revenue dashboard (Fig. B1–B2), App Store Connect and Play Console screenshots (Fig. B3–B7), personal data masked</div>
+</section>
+
+<!-- 17 PART 4 · LESSONS & LIMITATIONS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🧠 PART 4 · CONCLUSION · LESSONS &amp; LIMITATIONS</span>
+    <h2>What we got right, <span class="text-gradient-accent">and what we will improve</span></h2>
+    <div class="row" style="margin-top:24px">
+      <div class="colx">
+        <div class="mini-label">LESSONS LEARNED</div>
+        <div class="card soft"><h3>One light action beats ten features</h3><p>Voice became the core flow; AI Vision can wait.</p></div>
+        <div class="card soft"><h3>Measure from day one</h3><p>UTM tags before the first post showed which channel burned cash.</p></div>
+        <div class="card soft"><h3>AI cost shapes the model · store review is a schedule risk</h3><p>1,300–12,500 VND per user per month; review took 2 weeks to 1 month.</p></div>
+      </div>
+      <div class="colx">
+        <div class="mini-label warm">LIMITATIONS</div>
+        <div class="card warm"><h3>Small, short pilot</h3><p>46 accounts in Ho Chi Minh City; a larger sample will sharpen retention and churn data.</p></div>
+        <div class="card warm"><h3>Revenue from one plan</h3><p>Affiliate 0 VND, one Micro-POS customer; 7.1M VND left after the pilot.</p></div>
+        <div class="card warm"><h3>Third-party dependence</h3><p>Gemini, STT, hosting and store policies can change cost and rules.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 PART 4 · SUGGESTIONS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🚀 PART 4 · CONCLUSION · SUGGESTIONS FOR IMPROVING</span>
+    <h2>Decision: keep building, <span class="text-gradient">from 20 to 437 paying users</span></h2>
+    <div class="timeline-detail-grid timeline-detail-grid-3">
+      <div class="timeline-detail-card"><span>Q1 · AI ACCURACY</span><strong>Learn from corrections</strong><p>Better prompts from user edits, Vietnamese barcode database, AI Vision.</p><b>Fixes: correction effort</b></div>
+      <div class="timeline-detail-card"><span>ONGOING · AI COST</span><strong>Control cost per user</strong><p>Keep the 30-item Free cap, use Flash-Lite, track AI cost weekly.</p><b>Fixes: margin risk</b></div>
+      <div class="timeline-detail-card"><span>Q1–Q2 · CONVERSION</span><strong>Paywall &amp; Family</strong><p>A/B test paywall timing and copy, first-month offer, Family Sharing.</p><b>Fixes: low ARPU</b></div>
+      <div class="timeline-detail-card"><span>Q2 · GROWTH</span><strong>Referral at scale</strong><p>Automated referral program, KOC/KOL, apartment and dorm communities.</p><b>Fixes: high CAC</b></div>
+      <div class="timeline-detail-card"><span>Q3 · B2B</span><strong>Micro-POS</strong><p>Revenue, stock and near-expiry reports for grocery stores; workshops.</p><b>Fixes: one-plan revenue</b></div>
+      <div class="timeline-detail-card milestone-card"><span>Q3–Q4 · MILESTONE</span><strong>Compliance &amp; funding</strong><p>Data policy per Decree 13/2023; raise after the pilot passes Go/No-go.</p><b>Gate: cash-positive</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 PART 5 · CONTRIBUTION -->
+<section class="slide team-template">
+  <div class="slide-inner"><span class="eyebrow">👥 PART 5 · MEMBERS' CONTRIBUTION</span>
+    <h2>Six members, three skill sets</h2>
+    <div class="team-grid-detailed">
+      <div class="team-card-detailed"><img src="assets/images/PhamThiAnh.jpg" alt="Phạm Thị Ánh" class="team-photo-lg">
+        <div><div class="team-name">Phạm Thị Ánh<span class="pct">16%</span></div><div class="team-role">Mobile Developer · SE182446</div>
+        <p>Flutter app: voice capture, AI confirmation, inventory, Shopping List, offline, Paywall; .aab/.ipa builds.</p></div></div>
+      <div class="team-card-detailed"><img src="assets/images/HoaiBao.jpg" alt="Lê Phạm Hoài Bảo" class="team-photo-lg">
+        <div><div class="team-name">Lê Phạm Hoài Bảo<span class="pct">16%</span></div><div class="team-role">Mobile Developer · SE181860</div>
+        <p>In-app purchases, push notifications, Family Sharing, device testing, TestFlight and internal beta.</p></div></div>
+      <div class="team-card-detailed"><img src="assets/images/VuQuang.jpg" alt="Vũ Minh Quang" class="team-photo-lg">
+        <div><div class="team-name">Vũ Minh Quang<span class="pct">25%</span></div><div class="team-role">Leader · Backend · SE192755</div>
+        <p>PostgreSQL/Prisma database, NestJS API, workspace permissions, AI Voice pipeline (STT + Gemini).</p></div></div>
+      <div class="team-card-detailed"><img src="assets/images/MinhThanh.jpg" alt="Nguyễn Minh Thành" class="team-photo-lg">
+        <div><div class="team-name">Nguyễn Minh Thành<span class="pct">15%</span></div><div class="team-role">Backend Developer · SE191034</div>
+        <p>Analytics and metrics, admin dashboard, payment webhooks, AI cost control, data reports.</p></div></div>
+      <div class="team-card-detailed"><img src="assets/images/HaiYen.jpg" alt="Thái Hải Yến" class="team-photo-lg">
+        <div><div class="team-name">Thái Hải Yến<span class="pct">14%</span></div><div class="team-role">Marketing · Content · SS180745</div>
+        <p>111-person survey, Facebook/Threads content, landing page, referral and loyalty, feedback collection.</p></div></div>
+      <div class="team-card-detailed"><img src="assets/images/HongNhung.jpg" alt="Trương Đinh Hồng Nhung" class="team-photo-lg">
+        <div><div class="team-name">Trương Đinh Hồng Nhung<span class="pct">14%</span></div><div class="team-role">Marketing · Content · SS194356</div>
+        <p>Zalo and community, demo video, customer care, weekly funnel and finance reports.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 PART 5 · MEETINGS -->
+<section class="slide">
+  <div class="slide-inner"><span class="eyebrow">🗓️ PART 5 · MEETINGS WITH LECTURER &amp; MENTORS</span>
+    <h2>Seven booked meetings, <span class="text-gradient">each with a follow-up action</span></h2>
+    <div class="meet">
+      <div class="h">DATE · TIME</div><div class="h">WITH</div><div class="h">OUTCOME → ACTION</div>
+      <div class="d">15/09 · 09:00</div><div class="lect">Lecturer Trần Duy Khiêm</div><div>Checkpoint 1: launch by W5–6, 50 users incl. 20 paying, test ≥5 channels → submit to both stores in parallel</div>
+      <div class="d">20/10 · 09:00</div><div class="lect">Lecturer Trần Duy Khiêm</div><div>Checkpoint 2: 16 accounts, store in review → real store payments + weekly funnel sheet</div>
+      <div class="d">25/10 · 19:00</div><div class="ment">Mentor Đặng Ngọc Minh Đức</div><div>AI Voice flow, shorter onboarding, focus homemaker groups + Referral → UTM per channel, referral codes</div>
+      <div class="d">08/11 · 09:00</div><div class="lect">Lecturer Trần Duy Khiêm</div><div>Checkpoint 3: pilot progress, report structure and evidence → finish report, collect reviews, share DB access</div>
+      <div class="d">09/11 · 16:00</div><div class="ment">Mentor Nguyễn Quốc Tuấn</div><div>Financial model: P&amp;L, fundraising, ARPU vs first paying users → fix Fundraising sheet, recompute LTV/CAC</div>
+      <div class="d">13/11 · 15:30</div><div class="ment">Mentor Nguyễn Quốc Tuấn</div><div>Unit economics: CAC still high → invite-3-friends offer, two paywall variants</div>
+      <div class="d">19/11 · 08:30</div><div class="ment">Mentor Đặng Ngọc Minh Đức</div><div>Pre-final review: AI accuracy, stability, payment flow → demo video, transaction and Crashlytics evidence</div>
+    </div>
+  </div>
+  <div class="src">All dates 2026 · mentor meetings confirmed on the booking system</div>
+</section>
+
+<!-- 21 CLOSING -->
+<section class="slide slide-closing">
+  <div class="slide-inner text-center closing-inner"><span class="eyebrow eyebrow-accent" style="justify-content:center">🙏 THANK YOU &amp; Q&amp;A</span>
+    <h2>HomeMind is live, <span class="text-gradient">and we keep building</span></h2>
+    <div class="closing-summary"><span><b>MVP</b>live on 2 stores</span><span><b>CAP</b>5 channels, referral-first</span><span><b>Results</b>20 paying customers</span></div>
+    <div class="tagline">Say one sentence. Your pantry remembers.</div>
+    <div class="closing-team" style="margin-top:30px">Team HomeMind · FPT University · EXE201</div>
+  </div>
+</section>
+
+</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>
